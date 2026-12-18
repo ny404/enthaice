@@ -1443,6 +1443,10 @@ header.header-hidden {
     min-width: 0;
 }
 
+#exactGuestsGroup:not([hidden]) {
+    animation: fadeIn 0.3s ease forwards;
+}
+
 /* The Sticky Element */
 .res-text-block {
     position: sticky;

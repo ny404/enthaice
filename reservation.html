@@ -137,10 +137,33 @@
                                 <label for="resPeople">Number of people attending <span class="req">*</span></label>
                                 <select id="resPeople" name="Party Size" class="form-control" required>
                                     <option value="" disabled selected>Select an option</option>
-                                    <option value="1-9">1-9</option>
-                                    <option value="10-20">10-20</option>
-                                    <option value="20+">20+</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                    <option value="10+">10+</option>
                                 </select>
+                                <div id="partySizeAnnouncement" class="sr-only" aria-live="polite"></div>
+                            </div>
+
+                            <div class="form-group" id="exactGuestsGroup" hidden>
+                                <label for="resExactGuests">Number of guests (10 or more) <span class="req">*</span></label>
+                                <input
+                                    type="number"
+                                    id="resExactGuests"
+                                    name="Exact Guest Count"
+                                    class="form-control"
+                                    min="10"
+                                    step="1"
+                                    inputmode="numeric"
+                                    placeholder="Enter total guests (e.g., 12)"
+                                    disabled
+                                >
                             </div>
 
                             <div class="form-group">
@@ -251,6 +274,45 @@
                 header.classList.remove('scrolled');
             }
         });
+
+        // Conditional 10+ Guest Count Field Logic
+        const partySelect = document.getElementById('resPeople');
+        const exactGuestsGroup = document.getElementById('exactGuestsGroup');
+        const exactGuestsInput = document.getElementById('resExactGuests');
+        const partyAnnouncement = document.getElementById('partySizeAnnouncement');
+        const reservationForm = document.getElementById('reservationForm');
+
+        function updateExactGuestsField(announceChange = false) {
+            if (!partySelect || !exactGuestsGroup || !exactGuestsInput) return;
+
+            const isLargeParty = partySelect.value === '10+';
+
+            exactGuestsGroup.hidden = !isLargeParty;
+            exactGuestsInput.disabled = !isLargeParty;
+            exactGuestsInput.required = isLargeParty;
+
+            if (!isLargeParty) {
+                exactGuestsInput.value = '';
+            }
+
+            if (partyAnnouncement) {
+                partyAnnouncement.textContent = (announceChange && isLargeParty)
+                    ? 'Additional required field shown: Enter number of guests, 10 or more.'
+                    : '';
+            }
+        }
+
+        if (partySelect) {
+            partySelect.addEventListener('change', () => updateExactGuestsField(true));
+            window.addEventListener('pageshow', () => updateExactGuestsField(false));
+            updateExactGuestsField(false);
+        }
+
+        if (reservationForm) {
+            reservationForm.addEventListener('reset', () => {
+                setTimeout(() => updateExactGuestsField(false), 0);
+            });
+        }
     </script>
     <script src="js/holiday-modal.js" defer></script>
 </body>
