@@ -10,18 +10,18 @@
         storageKey: 'enthaice_thanksgiving_2026_last_seen',
         cooldownMinutes: 30, // Show again after 30 minutes (set to 0 while testing locally)
         openDelayMs: 500,
-        expiresAfter: '2026-11-27T23:59:59-05:00', // Auto-retires after Friday, Nov 27 (EST)
+        expiresAfter: '2026-12-25T23:59:59-05:00', // Auto-retires after Friday, Dec 25 (EST)
 
         imageSrc: 'images/enthaice-popup-image.jpg',
         imageAlt: 'Warm, inviting dining room at Enthaice Thai Kitchen',
         kicker: 'Holiday Hours',
-        title: 'Happy Thanksgiving!',
-        message: 'Wishing you and your loved ones a warm and joyful holiday from all of us at Enthaice Thai Kitchen. Please note our special Thanksgiving hours:',
+        title: 'Happy Holidays!',
+        message: 'Wishing you and your loved ones a warm, joyful Christmas Holiday from all of us at Enthaice Thai Kitchen. Please note our special holiday hours:',
         hours: [
-            { datetime: '2026-11-26', date: 'Thu, Nov 26, 2026', status: 'Closed for Thanksgiving Day' },
-            { datetime: '2026-11-27', date: 'Fri, Nov 27, 2026', status: 'Opening at 4:00 PM' }
+            { datetime: '2026-12-24', date: 'Thu, Dec 24, 2026', status: 'Early closing at 9:00 PM for Christmas Eve' },
+            { datetime: '2026-12-25', date: 'Fri, Dec 25, 2026', status: 'Closed for Christmas Day' }
         ],
-        ctaLabel: 'Reserve for Friday',
+        ctaLabel: 'Reserve for December 26th',
         ctaHref: '/reservation',
         dismissLabel: 'Continue to Site'
     };
