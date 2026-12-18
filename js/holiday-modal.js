@@ -7,13 +7,13 @@
     // ---------------------------------------------------------
     const MODAL_CONFIG = {
         enabled: true, // Flip to false anytime to turn off site-wide
-        storageKey: 'enthaice_thanksgiving_2026_last_seen',
+        storageKey: 'enthaice_christmas_2026_last_seen',
         cooldownMinutes: 30, // Show again after 30 minutes (set to 0 while testing locally)
         openDelayMs: 500,
         expiresAfter: '2026-12-25T23:59:59-05:00', // Auto-retires after Friday, Dec 25 (EST)
 
         imageSrc: 'images/enthaice-popup-image.jpg',
-        imageAlt: 'Warm, inviting dining room at Enthaice Thai Kitchen',
+        imageAlt: 'Holiday ',
         kicker: 'Holiday Hours',
         title: 'Happy Holidays!',
         message: 'Wishing you and your loved ones a warm, joyful Christmas Holiday from all of us at Enthaice Thai Kitchen. Please note our special holiday hours:',
@@ -21,8 +21,7 @@
             { datetime: '2026-12-24', date: 'Thu, Dec 24, 2026', status: 'Early closing at 9:00 PM for Christmas Eve' },
             { datetime: '2026-12-25', date: 'Fri, Dec 25, 2026', status: 'Closed for Christmas Day' }
         ],
-        ctaLabel: 'Reserve for December 26th',
-        ctaHref: '/reservation',
+
         dismissLabel: 'Continue to Site'
     };
 
@@ -89,23 +88,7 @@
             .enthaice-modal-backdrop.is-open .enthaice-modal-dialog {
                 transform: translateY(0) scale(1);
             }
-            .enthaice-modal-flourish {
-                position: absolute;
-                width: 28px;
-                height: 28px;
-                pointer-events: none;
-                z-index: 3;
-            }
-            .enthaice-modal-flourish svg {
-                fill: var(--accent-gold, #dcb345);
-                opacity: 0.65;
-                width: 100%;
-                height: 100%;
-            }
-            .enthaice-modal-flourish.top-left { top: 12px; left: 12px; }
-            .enthaice-modal-flourish.top-right { top: 12px; right: 12px; transform: scaleX(-1); }
-            .enthaice-modal-flourish.bottom-left { bottom: 12px; left: 12px; transform: scaleY(-1); }
-            .enthaice-modal-flourish.bottom-right { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+            
 
             .enthaice-modal-close {
                 position: absolute;
@@ -249,10 +232,7 @@
                     flex-direction: column;
                     width: 100%;
                 }
-                .enthaice-modal-actions .btn-primary {
-                    width: 100%;
-                    text-align: center;
-                }
+ 
             }
 
             @media (prefers-reduced-motion: reduce) {
@@ -266,7 +246,7 @@
     }
 
     function buildModal() {
-        const flourishSvg = '<svg viewBox="0 0 100 100" focusable="false"><path d="M0,0 L100,0 C100,55.23 55.23,100 0,100 L0,0 Z"/></svg>';
+        
         const hoursHtml = MODAL_CONFIG.hours
             .map(item => `
                 <li>
@@ -291,10 +271,7 @@
                 aria-describedby="entryModalDesc"
                 tabindex="-1"
             >
-                <div class="enthaice-modal-flourish top-left" aria-hidden="true">${flourishSvg}</div>
-                <div class="enthaice-modal-flourish top-right" aria-hidden="true">${flourishSvg}</div>
-                <div class="enthaice-modal-flourish bottom-left" aria-hidden="true">${flourishSvg}</div>
-                <div class="enthaice-modal-flourish bottom-right" aria-hidden="true">${flourishSvg}</div>
+                
 
                 <button type="button" class="enthaice-modal-close" id="entryModalClose" aria-label="Close holiday hours announcement">
                     <span aria-hidden="true">&times;</span>
@@ -308,11 +285,11 @@
                     <span class="enthaice-modal-kicker">${MODAL_CONFIG.kicker}</span>
                     <h2 id="entryModalTitle">${MODAL_CONFIG.title}</h2>
                     <p id="entryModalDesc">${MODAL_CONFIG.message}</p>
-                    <ul class="enthaice-modal-hours" aria-label="Thanksgiving holiday hours">
+                    <ul class="enthaice-modal-hours" aria-label="December holiday hours">
                         ${hoursHtml}
                     </ul>
                     <div class="enthaice-modal-actions">
-                        <a href="${MODAL_CONFIG.ctaHref}" class="btn-primary" id="entryModalCta">${MODAL_CONFIG.ctaLabel}</a>
+                       
                         <button type="button" class="enthaice-modal-dismiss" id="entryModalDismiss">${MODAL_CONFIG.dismissLabel}</button>
                     </div>
                 </div>
@@ -329,7 +306,7 @@
         const dialog = document.getElementById('entryModalDialog');
         const closeBtn = document.getElementById('entryModalClose');
         const dismissBtn = document.getElementById('entryModalDismiss');
-        const ctaLink = document.getElementById('entryModalCta');
+
 
         const backgroundRegions = [
             document.querySelector('.skip-link'),
@@ -424,18 +401,7 @@
             if (e.target === backdrop) closeModal();
         });
 
-        ctaLink.addEventListener('click', (e) => {
-            const resForm = document.getElementById('reservationForm');
-            if (resForm) {
-                e.preventDefault();
-                closeModal(false);
-                setTimeout(() => {
-                    resForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    const nameInput = document.getElementById('resName');
-                    if (nameInput) nameInput.focus({ preventScroll: true });
-                }, 360);
-            }
-        });
+        
 
         setTimeout(openModal, MODAL_CONFIG.openDelayMs);
     }
